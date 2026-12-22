@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luna Studio | Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- STICKY NAVIGATION -->
+    <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">Luna Studio</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#faq">FAQ</a>
+        <a href="#booking">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Your Beauty, Your Time.</h1>
+      <p>Book a session with our experts and feel radiant.</p>
+      <a href="#booking" class="btn-primary">Book Appointment</a>
+    </div>
+  </section>
+
+  <!-- SERVICES AND PRICING -->
+  <section id="services" class="services">
+    <h2>Our Services</h2>
+    <div class="service-grid">
+
+      <div class="service-card">
+        <h3>Signature Facial</h3>
+        <p class="duration">60 min</p>
+        <p class="price">$120</p>
+        <button class="btn-select" data-service="Signature Facial">Select Service</button>
+      </div>
+
+      <div class="service-card">
+        <h3>Makeup Session</h3>
+        <p class="duration">45 min</p>
+        <p class="price">$85</p>
+        <button class="btn-select" data-service="Makeup Session">Select Service</button>
+      </div>
+
+      <div class="service-card">
+        <h3>Wellness Massage</h3>
+        <p class="duration">75 min</p>
+        <p class="price">$150</p>
+        <button class="btn-select" data-service="Wellness Massage">Select Service</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2>What Clients Say</h2>
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <p class="quote">"I left feeling like a completely new person. The facial was pure magic."</p>
+            <p class="client">- Amara T.</p>
+        </div>
+        <div class="testimonial-card">
+            <p class="quote">"Booked last minute and still got the best makeup of my life. So easy."</p>
+            <p class="client">- Prriya S.</p>
+        </div>
+        <div class="testimonial-card">
+            <p class="quote">"The massage melted every bit of stress away. I am already rebooking."</p>
+            <P class="client">- Jade M.</P>
+        </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-content">
+        <h2>Meet the Founder</h2>
+        <p>Hi, I am Luna. I have spent the last four years helping women feel confident in their own skin. Every session is tailored to you, your pace, and your goals.</p>
+        <p>No rushed appointments. No cookie-cutter looks. Just honest care, quality products, and results you can feel.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Get in Touch</h2>
+    <p class="contact-line">Email: hello@lunastudio.com</p>
+    <p class="contact-line">Phone / Whatsapp: +1 234567890</p>
+    <div class="socials">
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">TikTok</a>
+        <a href="#" class="social-link">Pinterest</a>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2>Recent Work</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item g1"></div>
+        <div class="gallery-item g2"></div>
+        <div class="gallery-item g3"></div>
+        <div class="gallery-item g4"></div>
+        <div class="gallery-item g5"></div>
+        <div class="gallery-item g6"></div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Common Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <buttom class="faq-question">How do I pay the deposit?</buttom>
+
+        <div class="faq-answer">
+          <p>Send $25 via Venmo to @LunaStudio within 24 hours of booking. Your slot is held for you untill then.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I reschedule?</button>
+        <div class="faq-answer">
+          <p>Yes. Just email us at least 24 hours before your appointment annd we will move it to a new time.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What if I am late?</button>
+        <p>We hold your slot for 10 minutes. After that the session may be shortened to respect the next client.</p>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Do you travel for events?</button>
+      <div class="faq-answer">
+        <p>Yes, within 30 miles for an extra travelling fee. Mention it in the notes when you book. </p>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section id="booking" class="booking-section">
+    <h2>Book Your Session</h2>
+
+    <form id="bookingForm" class="booking-form">
+        <p id="formError" class="form-error hidden"></p>
+
+      <label for="serviceSelect">Service</label>
+      <select id="serviceSelect" name="service" required>
+        <option value="">-- Choose a service --</option>
+        <option value="Signature Facial">Signature Facial ($120)</option>
+        <option value="Makeup Session">Makeup Session ($85)</option>
+        <option value="Wellness Massage">Wellness Massage ($150)</option>
+      </select>
+
+      <label for="dateInput">Date</label>
+      <input type="date" id="dateInput" name="date" required>
+
+      <label>Choose a Time</label>
+      <div id="timeSlots" class="time-slots">
+        <button type="button" class="time-slot" data-time="10:00 AM">10:00 AM</button>
+        <button type="button" class="time-slot" data-time="11:30 AM">11:30 AM</button>
+        <button type="button" class="time-slot" data-time="1:00 PM">1:00 PM</button>
+        <button type="button" class="time-slot" data-time="2:30 PM">2:30 PM</button>
+        <button type="button" class="time-slot" data-time="4:00 PM">4:00 PM</button>
+      </div>
+      <input type="hidden" id="selectedTime" name="time" value="">
+
+      <label for="nameInput">Your Name</label>
+      <input type="text" id="nameInput" name="name" placeholder="Full name" required>
+
+      <label for="emailInput">Email</label>
+      <input type="email" id="emailInput" name="email" placeholder="you@example.com" required>
+
+      <label for="phoneInput">Phone / WhatsApp</label>
+      <input type="tel" id="phoneInput" name="phone" placeholder="e.g. +1 234 567 890" required>
+
+      <label for="notesInput">Project Notes (optional)</label>
+      <textarea id="notesInput" name="notes" rows="3" placeholder="Any special requests..."></textarea>
+
+      <button type="submit" class="btn-primary">Confirm Booking</button>
+    </form>
+
+    <!-- CONFIRMATION CARD (hidden at first) -->
+    <div id="confirmationCard" class="confirmation-card hidden">
+      <h3>Booking Confirmed!</h3>
+      <p id="confRef"></p>
+      <p id="confDetails"></p>
+      <div class="deposit-info">
+        <p><strong>Deposit Instructions:</strong></p>
+        <p>Please send a $25 deposit via Venmo to @LunaStudio within 24 hours to secure your spot.</p>
+      </div>
+      <button id="newBookingBtn" class="btn-secondary">Make Another Booking</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2025 Luna Studio. All rights reserved.</p>
+  </footer>
+
+    <a href="https://wa.me/1234567890" class="whatsapp-btn" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  <script src="script.js"></script>
+</body>
+</html>
