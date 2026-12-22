@@ -1,6 +1,6 @@
 # Luna Studio
 
-Booking website for beauty and wellnes services
+Booking website for beauty and wellness services
 
 ## Run locally
 Open index.html in a browser, or run 'npm start' installing dependencies.

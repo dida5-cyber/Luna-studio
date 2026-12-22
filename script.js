@@ -67,10 +67,12 @@ bookingForm.addEventListener('submit', function(event) {
   formError.classList.add('hidden');
 
   const refCode = 'LUNA-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-  const booking = { ref: refCode, service, date, time, name, email, phone };
-  const allBookings = JSON.parse(localStorage.getItem("bookings") || '[]');
-  allBookings.push(booking);
-  localStorage.setItem('bookings', JSON.stringify(allBookings));
+  const booking = { ref: refCode, service: service, date, time: time, name: name, email: email, phone: phone };
+  fetch('/api/bookings', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(booking)
+  });
   confRef.innerHTML = '<strong>Reference:</strong> ' + refCode;
   confDetails.innerHTML = '<strong>Service:</strong> ' + service + '<br><strong>Date:</strong> ' + date + '<br><strong>Time:</strong> ' + time + '<br><strong>Name:</strong> ' + name + '<br><strong>Email:</strong> ' + email + '<br><strong>Phone:</strong> ' + phone;
 
