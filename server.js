@@ -1,4 +1,3 @@
-// Import built-in Node modules and Express
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -6,30 +5,42 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Allow server to read JSON from form submissions
 app.use(express.json());
-
-// Serve all static files (index.html, style.css, script.js, images)
 app.use(express.static(__dirname));
 
-// Path to our bookingd data file
-const dataFile = path.join(__dirname, 'data', 'bookings.json');
+const dataDir = path.join(__dirname, 'data' );
+const dataFile = path.join(dataDir, 'bookings.json');
 
-//GET endpoint: return all saved bookings
+// Create data folder on startup if it does not exist
+if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+}
+
+function readBookings() {
+    if (!fs.existsSync(dataFiile)) return [];
+    const raw = fs.readFileSync(dataFile, 'utf8').trim();
+    if(!raw) return [];
+    try { return JSON.parse(raw); } catch (e) { return []; }
+}
+
+function writeBookings(data) {
+    if (!fs.existsSync(dataDir)) {
+        fs.mkdirSync(dataDir, { recursive: true });
+    }
+    fs.writeFileSync(dataFile, JSON.stringify(data, null, 2));
+}
+
 app.get('/api/bookings', function(req, res) {
-    const data = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
-    res.json(data);
+    res.json(readBookings());
 });
 
-// POST endpoint: save a new booking
-app.post('/api/bookings',  function(req, res) {
-    const data = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+app.post('/api/bookings', function(req, res) {
+    const data = readBookings();
     data.push(req.body);
-    fs.writeFileSync(dataFile, JSON.stringify(data, null, 2));
+    writeBooksings(data);
     res.json({ ok: true });
 });
 
-// Start the server
 app.listen(PORT, function() {
-    console.log('server running at http://localhost:' + PORT);
+    console.log('Server running at http://localhost' + PORT);
 });
