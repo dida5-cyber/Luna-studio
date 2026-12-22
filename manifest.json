@@ -1,0 +1,11 @@
+{
+    "name": "Luna Studio",
+    "short_name": "Luna",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#fdf6f0",
+    "theme_color": "#b5695a",
+    "icons": [
+        { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    ]
+}
