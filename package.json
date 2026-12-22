@@ -4,7 +4,7 @@
   "description": "Booking website for beauty and wellness services",
   "main": "script.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
