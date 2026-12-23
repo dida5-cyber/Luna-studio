@@ -5,7 +5,7 @@ const bookingsWrap = document.getElementById('bookingsWrap');
 const bookingsBody = document.getElementById('bookingsBody');
 
 loadBtn.addEventListener('click', async function() {
-    const password = adminKey.Value.trim();
+    const password = adminKey.value.trim();
     if (!password) {
         adminMsg.textContent = 'Enter the admin password.';
         return;
