@@ -5,7 +5,7 @@ const bookingsWrap = document.getElementById('bookingsWrap');
 const bookingsBody = document.getElementById('bookingsBody');
 
 loadBtn.addEventListener('click', async function() {
-    const password = adminKey.ariaValueMax.trim();
+    const password = adminKey.ValueMax.trim();
     if (!password) {
         adminMsg.textContent = 'Enter the admin password.';
         return;
@@ -43,5 +43,5 @@ loadBtn.addEventListener('click', async function() {
         });
     }
 
-    bookingsWrap.classList.remove('hiidden');
+    bookingsWrap.classList.remove('hidden');
 });
