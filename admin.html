@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Luna Studio | Admin</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header class="navbar">
+            <div class="nav-container">
+                <a href="#" class="logo">Luna Studio Admin</a>
+                <nav class="nav-links">
+                <a href="index.html">Back to Site</a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="booking-section">
+            <h2>Booking Admin</h2>
+
+            <div class="admin-login">
+                <label for="adminKey">Admin Password</label>
+                <input type="password" id="adminKey" placeholder="Enter password">
+                <button id="loadBtn" class="btn-primary">Load Booking</button>
+            </div>
+
+            <p id="adminMsg" class="form-error hidden"></p>
+
+            <div id="bookingsWrap" class="admin-table-wrap hidden">.
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Ref</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <script src="admin.js"></script>
+    </body>
+</html>
