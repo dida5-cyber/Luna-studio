@@ -1,5 +1,8 @@
 require('dotenv').config();
 
+const { Resend } = require('resend');
+const resend = new Resend(process.env.RESEND_API_KEY);
+
 const express = require('express');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
@@ -28,6 +31,24 @@ function requireAdmin(req, res, next) {
 app.post('/api/bookings', async function(req, res) {
   const { error } = await supabase.from('bookings').insert([req.body]);
   if (error) return res.status(500).json({ error: error.message });
+
+  try {
+    await resend.emails.send({
+      from: process.env.FROM_EMAIL,
+      to: req.body.email,
+      subject: 'Booking Confirmed - Luna Studio',
+      html: '<h2>Thank you, ' + req.body.name + '!</h2>' +
+            '<p>Your booking is confirmed.</p>' +
+            '<p><strong>Service:</strong> ' + req.body.service + '</p>' +
+            '<p><strong>Date:</strong> ' + req.body.date + '</p>' +
+            '<p><strong>Time:</strong> ' + req.body.time + '</p>' +
+            '<p><strong>Reference:</strong> ' + req.body.ref + '</p>' +
+            '<p>Please send a $25 deposit via Venmo to @LunaStudio within 24 hours.</p>'
+    });
+  } catch (e) {
+    console.log('Email failed:', e.message);
+  }
+
   res.json({ ok: true });
 });
 
